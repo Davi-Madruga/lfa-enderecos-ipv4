@@ -65,15 +65,11 @@ Execute o relatório de testes:
 python testes/test_automato.py
 ```
 
-Ele mostra, para cada um dos **29 casos explícitos**, a palavra, o resultado esperado, o resultado obtido e `PASSOU` ou `FALHOU`. São os **9 casos obrigatórios** do enunciado e **20 próprios**, sendo 10 válidos e 10 inválidos.
+São **30 palavras**: os **9 casos obrigatórios** do enunciado, **10 válidos próprios** e **11 inválidos próprios**. O PDF exige pelo menos 10 válidos e 10 inválidos próprios; o caso adicional completa as 30 palavras.
 
-A suíte também verifica os valores de 0 a 999 em cada uma das quatro posições, zeros à esquerda, caracteres inválidos, caminho de estados, comportamento do poço, reinicialização e execução pelo terminal. O comando termina com código diferente de zero se houver falha.
+Cada palavra é processada pelo mesmo reconhecedor da aplicação e mostra `Entrada`, `Resultado` (aceita/rejeita) e `Caminho` de estados, como na execução normal. Em seguida, aparecem `Esperado` e `Teste` (`PASSOU` ou `FALHOU`), conforme a comparação exigida no enunciado.
 
-Também é possível executar a suíte pela descoberta padrão do Python:
-
-```console
-python -m unittest discover -s testes -v
-```
+O script executa todas as palavras e apresenta um resumo ao final. Se algum resultado não corresponder ao esperado, termina com código de saída 1. Não há geração de milhares de casos nem verificações adicionais de estrutura ou terminal.
 
 ## Estrutura
 
