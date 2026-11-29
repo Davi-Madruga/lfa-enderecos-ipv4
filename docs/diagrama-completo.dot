@@ -1,0 +1,151 @@
+// Gerado a partir de Q, SIGMA, DELTA, Q0 e F de src/automato.py.
+// Recriar com Graphviz: dot -Tpng -Gdpi=150 diagrama.dot -o diagrama.png
+digraph IPv4 {
+  graph [rankdir=TB, compound=true, newrank=true, bgcolor="white", pad="0.4", nodesep="0.35", ranksep="0.55", splines=spline, fontname="Arial", fontsize=21, labelloc=t, label="AFD - Endereços IPv4\n33 estados | 7 finais | 363 transições\n "];
+  node [shape=circle, fontname="Arial", fontsize=11, margin="0.06", style=filled, fillcolor="white", color="#19394D", penwidth=1.3];
+  edge [fontname="Arial", fontsize=10, color="#245D7A", fontcolor="#245D7A", arrowsize=0.65, penwidth=1.1];
+  entrada [shape=point, label="", width=0.1, fillcolor="#19394D"];
+  entrada -> "q1_inicio";
+  subgraph cluster_1 {
+    label="1º octeto"; fontsize=16; fontcolor="#19394D"; color="#BCCBD5"; style="rounded,filled"; fillcolor="#EAF2F8"; margin=18;
+    "q1_inicio" [shape=circle, label="q1_inicio"];
+    "q1_zero" [shape=circle, label="q1_zero"];
+    "q1_um" [shape=circle, label="q1_um"];
+    "q1_dois" [shape=circle, label="q1_dois"];
+    "q1_3a9" [shape=circle, label="q1_3a9"];
+    "q1_10a24" [shape=circle, label="q1_10a24"];
+    "q1_25" [shape=circle, label="q1_25"];
+    "q1_fim" [shape=circle, label="q1_fim"];
+    { rank=same; "q1_zero"; "q1_um"; "q1_dois"; "q1_3a9"; }
+    { rank=same; "q1_10a24"; "q1_25"; }
+  }
+  subgraph cluster_2 {
+    label="2º octeto"; fontsize=16; fontcolor="#19394D"; color="#BCCBD5"; style="rounded,filled"; fillcolor="#EAF5F1"; margin=18;
+    "q2_inicio" [shape=circle, label="q2_inicio"];
+    "q2_zero" [shape=circle, label="q2_zero"];
+    "q2_um" [shape=circle, label="q2_um"];
+    "q2_dois" [shape=circle, label="q2_dois"];
+    "q2_3a9" [shape=circle, label="q2_3a9"];
+    "q2_10a24" [shape=circle, label="q2_10a24"];
+    "q2_25" [shape=circle, label="q2_25"];
+    "q2_fim" [shape=circle, label="q2_fim"];
+    { rank=same; "q2_zero"; "q2_um"; "q2_dois"; "q2_3a9"; }
+    { rank=same; "q2_10a24"; "q2_25"; }
+  }
+  subgraph cluster_3 {
+    label="3º octeto"; fontsize=16; fontcolor="#19394D"; color="#BCCBD5"; style="rounded,filled"; fillcolor="#FFF6E7"; margin=18;
+    "q3_inicio" [shape=circle, label="q3_inicio"];
+    "q3_zero" [shape=circle, label="q3_zero"];
+    "q3_um" [shape=circle, label="q3_um"];
+    "q3_dois" [shape=circle, label="q3_dois"];
+    "q3_3a9" [shape=circle, label="q3_3a9"];
+    "q3_10a24" [shape=circle, label="q3_10a24"];
+    "q3_25" [shape=circle, label="q3_25"];
+    "q3_fim" [shape=circle, label="q3_fim"];
+    { rank=same; "q3_zero"; "q3_um"; "q3_dois"; "q3_3a9"; }
+    { rank=same; "q3_10a24"; "q3_25"; }
+  }
+  subgraph cluster_4 {
+    label="4º octeto"; fontsize=16; fontcolor="#19394D"; color="#BCCBD5"; style="rounded,filled"; fillcolor="#F1EDFA"; margin=18;
+    "q4_inicio" [shape=circle, label="q4_inicio"];
+    "q4_zero" [shape=doublecircle, label="q4_zero"];
+    "q4_um" [shape=doublecircle, label="q4_um"];
+    "q4_dois" [shape=doublecircle, label="q4_dois"];
+    "q4_3a9" [shape=doublecircle, label="q4_3a9"];
+    "q4_10a24" [shape=doublecircle, label="q4_10a24"];
+    "q4_25" [shape=doublecircle, label="q4_25"];
+    "q4_fim" [shape=doublecircle, label="q4_fim"];
+    { rank=same; "q4_zero"; "q4_um"; "q4_dois"; "q4_3a9"; }
+    { rank=same; "q4_10a24"; "q4_25"; }
+  }
+  erro [label="erro\n(poço)", fillcolor="#FCECEB", color="#A4423F", fontcolor="#8D302E"];
+  {rank=sink; erro;}
+  "q1_inicio" -> "q1_zero" [label="0"];
+  "q1_inicio" -> "q1_um" [label="1"];
+  "q1_inicio" -> "q1_dois" [label="2"];
+  "q1_inicio" -> "q1_3a9" [label="3-9"];
+  "q1_inicio" -> "erro" [label=".", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q1_zero" -> "erro" [label="0-9", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q1_zero" -> "q2_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q1_um" -> "q1_10a24" [label="0-9"];
+  "q1_um" -> "q2_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q1_dois" -> "q1_10a24" [label="0-4"];
+  "q1_dois" -> "q1_25" [label="5"];
+  "q1_dois" -> "q1_fim" [label="6-9"];
+  "q1_dois" -> "q2_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q1_3a9" -> "q1_fim" [label="0-9"];
+  "q1_3a9" -> "q2_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q1_10a24" -> "q1_fim" [label="0-9"];
+  "q1_10a24" -> "q2_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q1_25" -> "q1_fim" [label="0-5"];
+  "q1_25" -> "erro" [label="6-9", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q1_25" -> "q2_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q1_fim" -> "erro" [label="0-9", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q1_fim" -> "q2_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q2_inicio" -> "q2_zero" [label="0"];
+  "q2_inicio" -> "q2_um" [label="1"];
+  "q2_inicio" -> "q2_dois" [label="2"];
+  "q2_inicio" -> "q2_3a9" [label="3-9"];
+  "q2_inicio" -> "erro" [label=".", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q2_zero" -> "erro" [label="0-9", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q2_zero" -> "q3_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q2_um" -> "q2_10a24" [label="0-9"];
+  "q2_um" -> "q3_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q2_dois" -> "q2_10a24" [label="0-4"];
+  "q2_dois" -> "q2_25" [label="5"];
+  "q2_dois" -> "q2_fim" [label="6-9"];
+  "q2_dois" -> "q3_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q2_3a9" -> "q2_fim" [label="0-9"];
+  "q2_3a9" -> "q3_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q2_10a24" -> "q2_fim" [label="0-9"];
+  "q2_10a24" -> "q3_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q2_25" -> "q2_fim" [label="0-5"];
+  "q2_25" -> "erro" [label="6-9", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q2_25" -> "q3_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q2_fim" -> "erro" [label="0-9", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q2_fim" -> "q3_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q3_inicio" -> "q3_zero" [label="0"];
+  "q3_inicio" -> "q3_um" [label="1"];
+  "q3_inicio" -> "q3_dois" [label="2"];
+  "q3_inicio" -> "q3_3a9" [label="3-9"];
+  "q3_inicio" -> "erro" [label=".", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q3_zero" -> "erro" [label="0-9", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q3_zero" -> "q4_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q3_um" -> "q3_10a24" [label="0-9"];
+  "q3_um" -> "q4_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q3_dois" -> "q3_10a24" [label="0-4"];
+  "q3_dois" -> "q3_25" [label="5"];
+  "q3_dois" -> "q3_fim" [label="6-9"];
+  "q3_dois" -> "q4_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q3_3a9" -> "q3_fim" [label="0-9"];
+  "q3_3a9" -> "q4_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q3_10a24" -> "q3_fim" [label="0-9"];
+  "q3_10a24" -> "q4_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q3_25" -> "q3_fim" [label="0-5"];
+  "q3_25" -> "erro" [label="6-9", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q3_25" -> "q4_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q3_fim" -> "erro" [label="0-9", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q3_fim" -> "q4_inicio" [label=".", color="#2A7963", fontcolor="#2A7963", penwidth=1.8];
+  "q4_inicio" -> "q4_zero" [label="0"];
+  "q4_inicio" -> "q4_um" [label="1"];
+  "q4_inicio" -> "q4_dois" [label="2"];
+  "q4_inicio" -> "q4_3a9" [label="3-9"];
+  "q4_inicio" -> "erro" [label=".", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q4_zero" -> "erro" [label="0-9, .", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q4_um" -> "q4_10a24" [label="0-9"];
+  "q4_um" -> "erro" [label=".", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q4_dois" -> "q4_10a24" [label="0-4"];
+  "q4_dois" -> "q4_25" [label="5"];
+  "q4_dois" -> "q4_fim" [label="6-9"];
+  "q4_dois" -> "erro" [label=".", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q4_3a9" -> "q4_fim" [label="0-9"];
+  "q4_3a9" -> "erro" [label=".", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q4_10a24" -> "q4_fim" [label="0-9"];
+  "q4_10a24" -> "erro" [label=".", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q4_25" -> "q4_fim" [label="0-5"];
+  "q4_25" -> "erro" [label="6-9, .", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "q4_fim" -> "erro" [label="0-9, .", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  "erro" -> "erro" [label="0-9, .", color="#B56B67", fontcolor="#9C4944", style=dashed, constraint=false, penwidth=0.85];
+  legenda [shape=plain, style="", fontname="Arial", fontsize=11, fontcolor="#19394D", label="LEGENDA\nCírculo duplo: estado final. Seta sem origem: estado inicial.\nSetas verdes: ponto entre octetos. Tracejadas: transições para o poço.\n0-9 indica qualquer dígito ASCII. O ponto é um símbolo literal.\nSímbolos fora do alfabeto também são rejeitados no poço pela implementação."];
+  erro -> legenda [style=invis];
+}
